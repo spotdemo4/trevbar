@@ -512,6 +512,13 @@ function DiskUsage(): JSX.Element {
   const usage = createBinding(system, "disk_usage");
   const usage_str = usage((usage) => `${Math.round(usage)}%`);
 
+  const space = createBinding(system, "disk_space_usage");
+  const space_used = createBinding(system, "disk_space_used");
+  const space_total = createBinding(system, "disk_space_total");
+  const space_str = createComputed(
+    () => `${formatBinary(space_used())} / ${formatBinary(space_total())}`,
+  );
+
   const read = createBinding(system, "disk_read");
   const read_str = read((read) => `${formatBinary(read)}/s`);
 
@@ -526,12 +533,13 @@ function DiskUsage(): JSX.Element {
   const color = createComputed(() =>
     animate("disk", () => {
       const u = usage();
+      const s = space();
       const t = temp();
       const m = temp_max();
 
-      if (u > 80 || t > m) {
+      if (u > 80 || s > 90 || t > m) {
         return "red";
-      } else if (u > 60 || t > m * 0.8) {
+      } else if (u > 60 || s > 80 || t > m * 0.8) {
         return "yellow";
       } else {
         return "green";
@@ -549,8 +557,12 @@ function DiskUsage(): JSX.Element {
       <popover>
         <box spacing={5} orientation={Gtk.Orientation.VERTICAL}>
           <box spacing={16}>
-            <label label="Usage" hexpand halign={Gtk.Align.START} />
+            <label label="Busy" hexpand halign={Gtk.Align.START} />
             <label label={usage_str} hexpand halign={Gtk.Align.END} />
+          </box>
+          <box spacing={16}>
+            <label label="Space" hexpand halign={Gtk.Align.START} />
+            <label label={space_str} hexpand halign={Gtk.Align.END} />
           </box>
           <box spacing={16} visible={temp_available}>
             <label label="Temp" hexpand halign={Gtk.Align.START} />
