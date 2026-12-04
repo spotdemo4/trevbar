@@ -81,7 +81,7 @@
               typescript
 
               # deps
-              nvtopPackages.intel
+              nvtop
               lm_sensors
               systemd
 
@@ -177,7 +177,7 @@
               buildInputs =
                 with pkgs;
                 [
-                  nvtopPackages.intel
+                  nvtop
                   lm_sensors
                 ]
                 ++ extraPackages;
@@ -194,7 +194,7 @@
               preFixup = ''
                 gappsWrapperArgs+=(
                   --set FONTCONFIG_FILE "${fontConfig}"
-                  --prefix PATH : "${pkgs.nvtopPackages.intel}/bin"
+                  --prefix PATH : "${pkgs.nvtop}/bin"
                   --prefix PATH : "${pkgs.lm_sensors}/bin"
                   --prefix PATH : "${pkgs.systemd}/bin"
                   --prefix PATH : "${pkgs.coreutils}/bin"
