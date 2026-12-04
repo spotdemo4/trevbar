@@ -7,22 +7,27 @@
   "platform": "forgejo",
   "endpoint": "https://trev.zip/api/v1",
   "repositories": ["llc/trevbar"],
-  "allowedCommands": ["^npm audit fix --audit-level=none --omit optional$"],
 
   // repository
   "extends": ["config:recommended"],
   "addLabels": ["dep"],
+  "prHourlyLimit": 0,
   "nix": {
     "enabled": true
+  },
+  // fix PRs for vulnerable direct dependencies, from osv.dev.
+  // transitive vulnerabilities are reported by the vulnerable workflow
+  "osvVulnerabilityAlerts": true,
+  "dependencyDashboard": { "osvVulnerabilitySummary": "unresolved" },
+  "vulnerabilityAlerts": {
+    "addLabels": ["security"],
+    "automerge": true
   },
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
     "schedule": ["* * * * 0"], // sunday
-    "skipInstalls": false,
-    "postUpgradeTasks": {
-      "commands": ["npm audit fix --audit-level=none --omit optional"]
-    }
+    "skipInstalls": false
   },
   "packageRules": [
     {
@@ -47,6 +52,11 @@
       "rangeStrategy": "bump",
       "addLabels": ["node"],
       "postUpdateOptions": ["npmInstallTwice"]
+    },
+    {
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@tsconfig/**"],
+      "groupName": "tsconfig"
     },
     {
       "matchManagers": ["npm"],

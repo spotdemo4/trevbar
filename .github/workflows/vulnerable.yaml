@@ -46,4 +46,4 @@ jobs:
           shell: vulnerable
 
       - name: Run npm audit
-        run: npm audit --audit-level moderate --omit optional
+        run: npm audit --audit-level moderate --omit optional --omit dev

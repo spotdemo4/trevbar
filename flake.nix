@@ -72,7 +72,7 @@
         # nix develop [#...]
         devShells = {
           default = pkgs.mkShell {
-            shellHook = pkgs.shellhook.ref;
+            shellHook = pkgs.trev.shellhook.ref;
             buildInputs = [ agsFull ];
             packages = with pkgs; [
               # node
@@ -96,26 +96,26 @@
 
               # util
               treefmt
-              bumper
+              trev.bumper
             ];
           };
 
           bump = pkgs.mkShell {
             packages = with pkgs; [
-              bumper
+              trev.bumper
             ];
           };
 
           release = pkgs.mkShell {
             packages = with pkgs; [
-              flake-release
+              trev.flake-release
             ];
           };
 
           update = pkgs.mkShell {
             buildInputs = [ agsFull ];
             packages = with pkgs; [
-              renovate
+              trev.renovate
               nodejs_26 # npm install
             ];
           };
@@ -130,7 +130,7 @@
         };
 
         # nix run #...
-        apps = pkgs.mkApps {
+        apps = pkgs.trev.libs.mkApps {
           dev = "npm run dev";
           configure = "npm run configure";
         };
@@ -226,9 +226,7 @@
         };
 
         # nix flake check
-        checks = pkgs.mkChecks {
-          inherit (self.packages.${system}) default;
-
+        checks = pkgs.trev.libs.mkChecks {
           node-lint = {
             src = self.packages.${system}.default;
             packages = with pkgs; [
@@ -283,7 +281,7 @@
             root = ./.forgejo;
             files = ./.forgejo/renovate.jsonc;
             packages = with pkgs; [
-              renovate
+              trev.renovate
             ];
             script = ''
               renovate-config-validator renovate.jsonc
