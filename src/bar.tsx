@@ -14,6 +14,7 @@ import Pango from "gi://Pango?version=1.0";
 import { animate } from "../utils/animate";
 import IdleInhibitorService from "../utils/idle-inhibitor";
 import NvTop from "../utils/nvtop";
+import Rayfish from "../utils/rayfish";
 import Sensors from "../utils/sensors";
 import Syncthing from "../utils/syncthing";
 import System from "../utils/system";
@@ -50,6 +51,7 @@ export default function Bar({ gdkmonitor }: { gdkmonitor: Gdk.Monitor }) {
           <DiskUsage />
           <BatteryUsage />
           <TailscaleWidget />
+          <RayfishWidget />
           <SyncthingWidget />
           <IdleInhibitor />
           <SysTray />
@@ -627,6 +629,24 @@ function TailscaleWidget(): JSX.Element {
       tooltipText="Tailscale"
     >
       <image iconName={getIcon("tailscale")} />
+    </button>
+  );
+}
+
+function RayfishWidget(): JSX.Element {
+  const rayfish = Rayfish.get_default();
+  const connected = createBinding(rayfish, "connected");
+
+  const color = createComputed(() => animate("rayfish", () => (connected() ? "green" : "gray")));
+
+  return (
+    <button
+      onClicked={() => rayfish.openGui()}
+      cursor={Gdk.Cursor.new_from_name("pointer", null)}
+      class={color}
+      tooltipText="Rayfish"
+    >
+      <image iconName={getIcon("rayfish")} />
     </button>
   );
 }

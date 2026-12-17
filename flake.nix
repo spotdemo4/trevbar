@@ -198,6 +198,7 @@
                   --prefix PATH : "${pkgs.lm_sensors}/bin"
                   --prefix PATH : "${pkgs.systemd}/bin"
                   --prefix PATH : "${pkgs.coreutils}/bin"
+                  --prefix PATH : "${pkgs.util-linux}/bin"
                 )
               '';
 
