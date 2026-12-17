@@ -512,7 +512,6 @@ function DiskUsage(): JSX.Element {
   const usage = createBinding(system, "disk_usage");
   const usage_str = usage((usage) => `${Math.round(usage)}%`);
 
-  const space = createBinding(system, "disk_space_usage");
   const space_used = createBinding(system, "disk_space_used");
   const space_total = createBinding(system, "disk_space_total");
   const space_str = createComputed(
@@ -533,13 +532,12 @@ function DiskUsage(): JSX.Element {
   const color = createComputed(() =>
     animate("disk", () => {
       const u = usage();
-      const s = space();
       const t = temp();
       const m = temp_max();
 
-      if (u > 80 || s > 90 || t > m) {
+      if (u > 80 || t > m) {
         return "red";
-      } else if (u > 60 || s > 80 || t > m * 0.8) {
+      } else if (u > 60 || t > m * 0.8) {
         return "yellow";
       } else {
         return "green";
