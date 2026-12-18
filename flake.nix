@@ -140,7 +140,7 @@
           default = pkgs.buildNpmPackage (
             final: with pkgs.lib; {
               pname = "trevbar";
-              version = "0.9.0";
+              version = "0.9.1";
 
               src = fileset.toSource {
                 root = ./.;
